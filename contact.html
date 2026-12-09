@@ -76,6 +76,9 @@
     </style>
     <!-- Contact page on desktop: only the copyright bar as footer, so the page fits one screen (Dec 2026) -->
     <style>
+        /* Location pin turns red on mouse hover */
+        .iconcontact { transition: background-color .2s; }
+        .iconcontact:hover { background-color: #d9342b; }
         @media screen and (min-width: 981px) {
             #contact { padding-bottom: 48px !important; box-sizing: border-box; min-height: calc(100vh / var(--as-zoom, 1) - 45px); }
         }
@@ -111,6 +114,7 @@
                     <div>
                         <img alt="location" src="images/marker.png" class="iconcontact">
                         <div class="contact-info">
+                            <div>Extreme Robotics Lab</div>
                             <div>School of Metallurgy & Materials</div>
                             <div>University of Birmingham</div>
                             <div>Elms Lane, Birmingham B15 2SE </div>
