@@ -12,6 +12,7 @@
     <meta http-equiv="content-type" content="text/html;charset=utf-8" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.0/animate.min.css">
     <link rel="stylesheet" href="assets/academicons-1.9.0/css/academicons.min.css" />
+    <script src="assets/js/autoscale.js"></script>
     <link rel="stylesheet" href="assets/css/main.css" />
     <link rel="stylesheet" href="assets/css/news.css" />
     <link rel="stylesheet" href="assets/css/divider.css">
@@ -140,6 +141,17 @@
         #top .row span.avatar { width: 230px !important; height: 230px !important; transform: translate(-25px, 27px); }
         #top .row span.avatar img { width: 100% !important; height: 100% !important; }
     }
+    </style>
+    <!-- Tall desktop screens: keep photo, text and ticker together, hand at the bottom (Dec 2026) -->
+    <style>
+        @media screen and (min-width: 981px) {
+            #top > .container > .row:first-child { margin-top: auto; }
+            #top .example1 { margin: 5vh 0 auto 0 !important; }
+        }
+    </style>
+    <!-- Auto-scale on big monitors: keep the Home first screen exactly one screen tall (Dec 2026) -->
+    <style>
+        @media screen and (min-width: 981px) { #top { min-height: calc(100vh / var(--as-zoom, 1)); } }
     </style>
 </head>
 
