@@ -17,6 +17,62 @@
             font-weight: bold;
         }
     </style>
+    <!-- Top bar and footer to match the Home page (Dec 2026) -->
+    <style>
+        @media screen and (max-width: 980px) {
+            /* "Naresh." logo shown in the top bar */
+            nav[role="custom-dropdown"] label:before {
+                content: "Naresh.";
+                position: absolute; left: 0.75em; top: 0;
+                font-family: 'courg'; font-size: 24px; line-height: 2.5em; color: #fff;
+            }
+            /* Open menu: inside the screen width, with the top bar's blue background */
+            nav[role="custom-dropdown"] input[type="checkbox"]:checked~ul {
+                position: absolute; left: 0; top: 3.75em; width: 100%; max-width: none; margin: 0; height: auto;
+                box-sizing: border-box; padding: 0.25em 0 0.5em 0;
+                background-color: #006786;
+                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+            }
+            nav[role="custom-dropdown"] input[type="checkbox"]:checked~ul>li { box-sizing: border-box; padding: 0 1.5em 0 0; position: relative; }
+            nav[role="custom-dropdown"] input[type="checkbox"]:checked~ul>li>a { color: #fff; background-color: transparent; box-sizing: border-box; }
+            nav[role="custom-dropdown"] input[type="checkbox"]:checked~ul>li:after { color: #fff; top: 50%; transform: translateY(-50%); }
+            html, body { overflow-x: hidden; }
+        }
+        @media screen and (min-width: 981px) {
+            nav[role="custom-dropdown"] ul { display: flex; justify-content: center; align-items: center; height: 100%; }
+            nav[role="custom-dropdown"] ul > li { padding-top: 0; padding-bottom: 0; }
+            /* "Naresh." logo at 25% of the width; menu slightly right of centre */
+            nav[role="custom-dropdown"]::before { content: "Naresh."; position: absolute; left: 25%; transform: translateX(-50%); top: 0; height: 100%; display: flex; align-items: center; font-family: 'courg'; font-size: 24px; line-height: 1; color: #fff; pointer-events: none; }
+            nav[role="custom-dropdown"] ul { position: absolute; left: 0; top: 0; width: 100%; max-width: none; box-sizing: border-box; padding-left: 25%; }
+        }
+        /* Back-to-top button drawn above the publication list */
+        .back-to-top { z-index: 10001; }
+    /* Footer, two columns (Dec 2026) */
+    footer#site-footer { opacity: 1; padding: 0; margin: 0; color: #d7e3ea; line-height: 1.6; text-align: left; }
+    #site-footer a { color: #fff; text-decoration: none; border: 0; }
+    #site-footer a:hover { color: #9fe0f5; }
+    #site-footer .ft-main { background: #15191d; padding: 36px 6% 24px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; }
+    #site-footer .ft-col { text-align: left; }
+    #site-footer p { margin: 0; font-size: 14px; text-align: left; }
+    #site-footer .ft-name { color: #fff; font-size: 20px; font-weight: 600; }
+    #site-footer .ft-role, #site-footer .ft-mail { margin: 0 0 8px; }
+    #site-footer .ft-mail { margin: 8px 0 0; }
+    #site-footer h4 { color: #fff; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 10px; padding-bottom: 4px; display: inline-block; border-bottom: 2px solid #008dab; }
+    #site-footer .ft-links { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+    #site-footer .ft-links li { padding: 2px 0; }
+    #site-footer .ft-copy { background: #0e1114; color: #9aa7b0; text-align: center; font-size: 13px; padding: 12px; }
+    @media screen and (max-width: 740px) {
+        #site-footer .ft-main { grid-template-columns: 1fr; padding: 28px 8% 20px; }
+    }
+    /* Publication text styling to match Home (Dec 2026) */
+    #biblio .rounded-list a { font-family: Montserrat, sans-serif; font-size: 16.5px; line-height: 1.5; color: #333; padding: 9px 12px 9px 38px; transition: background-color .2s; }
+    #biblio .rounded-list a:hover { background-color: #e3edf2; }
+    #biblio .rounded-list a em { color: #222; }
+    #biblio span.bold-colour { font-weight: 700; color: #1a1a1a; }
+    #biblio .aboutblock-secheading, #biblio header h3 { font-family: Montserrat, sans-serif; position: relative; padding-bottom: 10px; letter-spacing: .01em; }
+    #biblio .aboutblock-secheading:after, #biblio header h3:after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 3px; border-radius: 2px; background: #1ba3cc; }
+    #biblio h4 { font-family: Montserrat, sans-serif; }
+    </style>
 </head>
 
 <body>
@@ -75,6 +131,19 @@
                 <h3 id="journals" class="aboutblock-secheading">Journals:</h3>
             </header>
             <ol class="rounded-list" reversed>
+                
+                <li><a href="https://doi.org/10.3390/robotics15010017" target="_blank">
+                    Shifa Sulaiman, Amarnath Harikumar, Simon Bøgh, and Naresh Marturi. <span
+                        class="bold-colour">Multimodal control of manipulators: Coupling kinematics and vision for self-driving laboratory operations</span>. <em><b>
+                            Robotics</b></em>, 15(1):17, 2026. doi: 10.3390/robotics15010017
+                    </a>
+                </li>
+                <li><a href="https://arxiv.org/abs/2503.15371" target="_blank">
+                    Cristiana de Farias, Luis Figueredo, Riddhiman Laha, Maxime Adjigble, Brahim Tamadazte, Rustam Stolkin, Sami Haddadin, and Naresh Marturi. <span
+                        class="bold-colour">Geometrically-aware one-shot skill transfer of category-level objects</span>. <em><b>
+                            arXiv preprint</b></em> arXiv:2503.15371, 2025.
+                    </a>
+                </li>
                 
                 <li><a href="https://www.nature.com/articles/s41598-023-50899-3" target="_blank">
                     Ayush Aggarwal, Rustam Stolkin, and Naresh Marturi. <span
@@ -201,11 +270,27 @@
             </header>
             <ol class="rounded-list" reversed>
                 <li>
+                    <a href="https://arxiv.org/abs/2503.15371" target="_blank">
+                        Cristiana de Farias, Luis Figueredo, Riddhiman Laha, Brahim Tamadazte, Rustam Stolkin, Sami Haddadin, and Naresh Marturi.
+                        <span class="bold-colour">GIFT: Geometry-Induced Functional Transfer for Category-level Object Manipulation</span>.
+                        In <em>IEEE International Conference on Robotics and Automation (ICRA 2026)</em>, 2026 (in press).
+                    </a>
+                </li>
+                <li>
+                    <a href="" target="_blank">
+                        Shifa Sulaiman, Amarnath Harikumar, Naresh Marturi, and Simon Bøgh.
+                        <span class="bold-colour">Comparative analysis of jacobian-based motion planning methods for redundant manipulators</span>.
+                        In <em>IEEE International Conference on Advanced Robotics and its Social Impacts (ARSO)</em>, pp. 259-264, 2025.
+                    </a>
+                </li>
+                <li>
                     <a href="" target="_blank">
                         Leblanc, Lilyan, Raphael Vialle, Cristina de Farias, E. Saghbini, Naresh Marturi, and Brahim Tamadazte.
                         <span class="bold-colour">Pedicle Drilling Planning Transfer for Spine Surgery Using Functional Map Correspondences</span>.
                         In <em>IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS 2024)</em>, Abu Dhabi, UAE, 2024.
                     </a>
+                </li>
+                <li>
                     <a href="" target="_blank">
                         Maxime Adjigble, Rustam Stolkin, and Naresh Marturi.
                         <span class="bold-colour">Haptic-guided assisted telemanipulation approach for grasping desired
@@ -353,7 +438,20 @@
             </header>
             <ol class="rounded-list">
 
-                <li><a href="" target="_blank">Todo</a></li>
+                <li>
+                    <a href="" target="_blank">
+                        Cristiana de Farias, Brahim Tamadazte, Rustam Stolkin, and Naresh Marturi.
+                        <span class="bold-colour">Grasp transfer for deformable objects by functional map correspondence</span>.
+                        In <em>2022 ICRA workshop on Representing and Manipulating Deformable Objects</em>, pp. 735-741, 2022.
+                    </a>
+                </li>
+                <li>
+                    <a href="" target="_blank">
+                        Cristiana de Farias, Naresh Marturi, Rustam Stolkin, and Yasemin Bekiroglu.
+                        <span class="bold-colour">Simultaneous tactile exploration and grasp refinement</span>.
+                        In <em>ICRA workshop on Bridging the Gap between Data-driven and Analytical Physics-based Grasping and Manipulation II</em>, 2021. (Best Paper &amp; Presentation Award)
+                    </a>
+                </li>
             </ol>
 
 
@@ -421,16 +519,30 @@
                 <li> <a href="">Report on AI for industrial manufacturing. Eureka Magazine. in-press.</a></li>
             </ol>
         </div>
-        <footer>
-            <ul id="copyright">
-                <li>&copy <script type="text/javascript">document.write( new Date().getFullYear() );</script>.</li>
-                <li><a href="index.html#top">Dr Naresh Marturi</a></li>
-                <li>All rights reserved.</a>
-                </li>
-            </ul>
-        </footer>
 
     </article>
+
+    <footer id="site-footer">
+        <div class="ft-main">
+            <div class="ft-col">
+                <p class="ft-name">Dr Naresh Marturi</p>
+                <p class="ft-role">Senior Researcher in Robotics &middot; Deputy Director, ERL</p>
+                <p>Extreme Robotics Lab, School of Metallurgy and Materials<br>University of Birmingham, Elms Lane<br>Birmingham B15 2SE, United Kingdom</p>
+                <p class="ft-mail"><a href="contact.html">Get in touch &rarr;</a></p>
+            </div>
+            <div class="ft-col">
+                <h4>Quick links</h4>
+                <ul class="ft-links">
+                    <li><a href="index.html#top">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="research.html">Research</a></li>
+                    <li><a href="publications.html">Publications</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="ft-copy">&copy; <script type="text/javascript">document.write( new Date().getFullYear() );</script> Dr Naresh Marturi. All rights reserved.</div>
+    </footer>
 
     <!-- Scripts -->
     <script src="assets/js/jquery.min.js "></script>
