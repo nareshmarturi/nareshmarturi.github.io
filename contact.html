@@ -1,6 +1,6 @@
 <!DOCTYPE HTML>
 
-<html>
+<html data-fit="page">
 
 <head>
     <title>Naresh Marturi</title>
@@ -73,6 +73,12 @@
     #cform .cf-msg.ok { display: block; background: rgba(46,160,67,.18); border: 1px solid rgba(46,160,67,.6); color: #d7f5dd; }
     #cform .cf-msg.err { display: block; background: rgba(218,54,51,.18); border: 1px solid rgba(218,54,51,.6); color: #ffd9d8; }
     @media screen and (max-width: 740px) { #cform .row2 { grid-template-columns: 1fr; gap: 0; } }
+    </style>
+    <!-- Contact page on desktop: only the copyright bar as footer, so the page fits one screen (Dec 2026) -->
+    <style>
+        @media screen and (min-width: 981px) {
+            #contact { padding-bottom: 48px !important; box-sizing: border-box; min-height: calc(100vh / var(--as-zoom, 1) - 45px); }
+        }
     </style>
 </head>
 
@@ -235,24 +241,6 @@
     </article>
 
     <footer id="site-footer">
-        <div class="ft-main">
-            <div class="ft-col">
-                <p class="ft-name">Dr Naresh Marturi</p>
-                <p class="ft-role">Senior Researcher in Robotics &middot; Deputy Director, ERL</p>
-                <p>Extreme Robotics Lab, School of Metallurgy and Materials<br>University of Birmingham, Elms Lane<br>Birmingham B15 2SE, United Kingdom</p>
-                <p class="ft-mail"><a href="#contact">Get in touch &rarr;</a></p>
-            </div>
-            <div class="ft-col">
-                <h4>Quick links</h4>
-                <ul class="ft-links">
-                    <li><a href="index.html#top">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="research.html">Research</a></li>
-                    <li><a href="publications.html">Publications</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </div>
-        </div>
         <div class="ft-copy">&copy; <script type="text/javascript">document.write( new Date().getFullYear() );</script> Dr Naresh Marturi. All rights reserved.</div>
     </footer>
 
