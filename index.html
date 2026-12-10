@@ -37,7 +37,7 @@
             nav[role="custom-dropdown"] input[type="checkbox"]:checked~ul {
                 position: absolute; left: 0; top: 3.75em; width: 100%; max-width: none; margin: 0; height: auto;
                 box-sizing: border-box; padding: 0.25em 0 0.5em 0;
-                background-color: #006786;
+                background-color: #6b1a2f /* was #006786 */;
                 box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
             }
             nav[role="custom-dropdown"] input[type="checkbox"]:checked~ul>li.logo { display: none; }
@@ -50,13 +50,14 @@
 
         @media screen and (max-width: 740px) {
             /* Open-positions note: keeps scrolling, on one line, fully readable */
-            .example1 p { color: rgb(222, 59, 5); }
+            .example1 p { color: #6d6e70 /* elephant grey; was #000 black, originally rgb(222, 59, 5) orange-red */; }
             .example1 { height: 50px; overflow: hidden; }
             .example1 p {
                 display: inline-block; width: auto; height: 50px; margin: 0; line-height: 50px;
                 white-space: nowrap; padding-left: 100%; text-align: left;
                 transform: none; -webkit-transform: none;
                 animation: example1-phone 14s linear infinite; -webkit-animation: example1-phone 14s linear infinite;
+                will-change: transform; backface-visibility: hidden; /* smoother scrolling (Dec 2026) */
             }
             /* Hand icon sits just under the note */
             .director { margin-top: 0.5em; }
@@ -66,7 +67,7 @@
             #particles-js { z-index: 0; }
             #top .container { position: relative; z-index: 1; }
         }
-        @keyframes example1-phone { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+        @keyframes example1-phone { from { transform: translate3d(0,0,0); } to { transform: translate3d(-100%,0,0); } } /* was translateX(0) -> translateX(-100%) */
         @-webkit-keyframes example1-phone { from { -webkit-transform: translateX(0); } to { -webkit-transform: translateX(-100%); } }
         /* Phones and tablets: top section fits one screen and scales with it */
         @media screen and (max-width: 980px) {
@@ -102,37 +103,40 @@
      #top .row > div:first-child { display: flex; justify-content: flex-end; }
     }
     /* Footer, two columns (Dec 2026) */
-    footer#site-footer { opacity: 1; padding: 0; margin: 0; color: #d7e3ea; line-height: 1.6; text-align: left; }
+    footer#site-footer { opacity: 1; padding: 0; margin: 0; color: #e9d8dc /* was #d7e3ea */; line-height: 1.6; text-align: left; }
     #site-footer a { color: #fff; text-decoration: none; border: 0; }
-    #site-footer a:hover { color: #9fe0f5; }
-    #site-footer .ft-main { background: #15191d; padding: 36px 6% 24px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; }
+    #site-footer a:hover { color: #f3c6d1 /* was #9fe0f5 */; }
+    #site-footer .ft-main { background: #1d1114 /* was #15191d */; padding: 36px 6% 24px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; }
     #site-footer .ft-col { text-align: left; }
     #site-footer p { margin: 0; font-size: 14px; text-align: left; }
     #site-footer .ft-name { color: #fff; font-size: 20px; font-weight: 600; }
     #site-footer .ft-role, #site-footer .ft-mail { margin: 0 0 8px; }
     #site-footer .ft-mail { margin: 8px 0 0; }
-    #site-footer h4 { color: #fff; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 10px; padding-bottom: 4px; display: inline-block; border-bottom: 2px solid #008dab; }
+    #site-footer h4 { color: #fff; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 10px; padding-bottom: 4px; display: inline-block; border-bottom: 2px solid #9a2b47 /* was #008dab */; }
     #site-footer .ft-links { list-style: none; margin: 0; padding: 0; font-size: 14px; }
     #site-footer .ft-links li { padding: 2px 0; }
-    #site-footer .ft-copy { background: #0e1114; color: #9aa7b0; text-align: center; font-size: 13px; padding: 12px; }
+    #site-footer .ft-copy { background: #140b0e /* was #0e1114 */; color: #b9a5aa /* was #9aa7b0 */; text-align: center; font-size: 13px; padding: 12px; }
     @media screen and (max-width: 740px) {
         #site-footer .ft-main { grid-template-columns: 1fr; padding: 28px 8% 20px; }
     }
     /* Home polish (Dec 2026): photo shadow, intro spacing, icon hover, News text style */
     #top h1 { letter-spacing: -.01em; }
     #top p { line-height: 1.75; }
-    #top .row img { filter: drop-shadow(0 10px 22px rgba(0,40,60,.18)); }
+    #top .row img { filter: drop-shadow(0 10px 22px rgba(60,10,22, .18) /* was rgba(0,40,60,.18) */); }
     #top ul.social a { transition: color .2s, transform .2s; }
-    #top ul.social a:hover { color: #0880b3; transform: translateY(-2px); }
+    #top ul.social a:hover { color: #8f2541 /* was #0880b3 */; transform: translateY(-2px); }
     #news .sec-heading p { position: relative; padding-bottom: 10px; letter-spacing: .01em; }
-    #news .sec-heading p:after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 3px; border-radius: 2px; background: #1ba3cc; }
+    #news .sec-heading p:after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 3px; border-radius: 2px; background: #a8354f /* was #1ba3cc */; }
     #news ul.blocitem li { position: relative; font-size: 16px; line-height: 1.6; color: #c4ced6; padding: 11px 0 11px 9px; margin: 0; border-bottom: 1px solid rgba(255,255,255,.09); }
     #news ul.blocitem li:last-child { border-bottom: 0; }
     #news ul.blocitem li::before { top: 18px !important; margin: 0 !important; }
-    #news ul.blocitem li a { color: #5cc6ee; }
+    #news ul.blocitem li a { color: #e6a4b4 /* was #5cc6ee */; }
     #news ul.blocitem li a:hover { color: #fff; }
     /* Top screen font: Montserrat, to match News (Dec 2026) */
     #top h1, #top h1 *, #top p, #top p *, .example1 p { font-family: Montserrat, sans-serif !important; }
+    /* Scrolling open-positions note slightly smaller (Dec 2026). Was the #top p size: 22px desktop, 18px phone */
+    #top .example1 p { font-size: 19px; }
+    @media screen and (max-width: 740px) { #top .example1 p { font-size: 16px; } }
     /* Desktop top-screen text size (Dec 2026) */
     @media screen and (min-width: 981px) {
         #top h1 { font-size: 43px !important; }
@@ -227,7 +231,7 @@
             </div>
             <br>
             <a href="#news" id="homehand">
-                <img class="director" src="images/down3.png">
+                <img class="director" src="images/down3-burgundy.png"> <!-- was images/down3.png (blue/teal hand) -->
                 <!-- <p class="director text">News</p> -->
             </a>
         </div>

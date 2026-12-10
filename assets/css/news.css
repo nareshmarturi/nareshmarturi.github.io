@@ -27,8 +27,8 @@
 
 .example1 p 
 {
-	font-size: 1.1em;
-	color: rgb(222, 59, 5);
+	font-size: 0.95em; /* was 1.1em */
+	color: #6d6e70 /* elephant grey; was #000 black, originally rgb(222, 59, 5) orange-red */;
 	position: relative;
 	width: 100%;
 	height: 100%;
@@ -42,7 +42,11 @@
 	/* Apply animation to this element */	
 	-moz-animation: example1 15s linear infinite;
 	-webkit-animation: example1 15s linear infinite;
-	animation: example1 30s linear infinite;
+	animation: example1 20s linear infinite; /* was 30s: at 30s the text crawls ~1.3px per frame, which looks steppy */
+	/* smoother scrolling (Dec 2026): GPU layer, no snapping */
+	will-change: transform;
+	backface-visibility: hidden;
+	-webkit-font-smoothing: antialiased;
 }
 /* Move it (define the animation) */
 @-moz-keyframes example1 {
@@ -57,12 +61,12 @@
 	0%   { 
 		-moz-transform: translateX(100%); /* Firefox bug fix */
 		-webkit-transform: translateX(100%); /* Firefox bug fix */
-		transform: translateX(100%); 		
+		transform: translate3d(100%, 0, 0); /* was translateX(100%) */ 		
 	}
 	100% { 
 		-moz-transform: translateX(-100%); /* Firefox bug fix */
 		-webkit-transform: translateX(-100%); /* Firefox bug fix */
-		transform: translateX(-100%); 
+		transform: translate3d(-100%, 0, 0); /* was translateX(-100%) */ 
 	}
 }
 
